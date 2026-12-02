@@ -1,32 +1,39 @@
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-import * as XLSX from 'xlsx';
+import { loadRemote, loadLocal, remoteMode } from '@/lib/dataSource';
+import { parseAop } from '@/lib/parseAop';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const COLS = {
-  potential: 'Potential customers', gst: 'JSW One customers (GST)', pan: 'JSW One customers (PAN)',
-  mt: 'JSW One volume (MT)', manpower: 'Current manpower', projects: 'Upcoming projects', projMt: 'Project demand est. (MT)'
-};
-const num = v => { const x = Number(String(v).replace(/,/g, '')); return Number.isFinite(x) && x >= 0 ? x : 0; };
+// Vercel's CDN keeps the answer for this many seconds, so OneDrive is read at most
+// once per window. New uploads show up on the site within this time.
+const CACHE_SECONDS = Math.max(0, Number(process.env.DATA_CACHE_SECONDS ?? 300) || 0);
 
 export async function GET() {
-  try {
-    const buf = await readFile(path.join(process.cwd(), 'data', 'area_data.xlsx'));
-    const wb = XLSX.read(buf, { type: 'buffer' });
-    const ws = wb.Sheets['Area data'] || wb.Sheets[wb.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(ws, { defval: '' })
-      .filter(r => String(r['State']).trim() && String(r['District']).trim())
-      .map(r => {
-        const filled = r[COLS.potential] !== '' && r[COLS.potential] != null;
-        const d = {};
-        for (const [k, col] of Object.entries(COLS)) d[k] = num(r[col]);
-        return { state: String(r['State']).trim(), district: String(r['District']).trim(), zone: String(r['Zone'] || '').trim(), filled, d };
-      });
-    return Response.json({ rows }, { headers: { 'Cache-Control': 'no-store' } });
-  } catch (e) {
-    console.error('data load failed', e.message);
-    return Response.json({ error: 'Could not read area_data.xlsx' }, { status: 500 });
+  let warning = null;
+  if (remoteMode()) {
+    try {
+      const f = await loadRemote();
+      const parsed = parseAop(f.buf);
+      return ok(parsed, f);
+    } catch (e) {
+      console.error('OneDrive load failed:', e.message);
+      warning = `Couldn't read the OneDrive sheet (${e.message}). Showing the copy saved in GitHub instead.`;
+    }
   }
+  try {
+    const f = await loadLocal();
+    const parsed = parseAop(f.buf);
+    if (!remoteMode()) warning = 'OneDrive is not connected yet, so this is the copy saved in GitHub (data/aop_data.csv).';
+    return ok(parsed, f, warning, warning && remoteMode() ? 60 : CACHE_SECONDS);
+  } catch (e) {
+    console.error('data load failed:', e.message);
+    return Response.json({ error: `Could not read the data sheet: ${e.message}.` }, { status: 500, headers: { 'Cache-Control': 'no-store' } });
+  }
+}
+
+function ok(parsed, f, warning = null, maxAge = CACHE_SECONDS) {
+  return Response.json(
+    { ...parsed, source: { from: f.from, name: f.name, modified: f.modified, loadedAt: new Date().toISOString(), warning } },
+    { headers: { 'Cache-Control': maxAge ? `public, s-maxage=${maxAge}, stale-while-revalidate=86400` : 'no-store' } }
+  );
 }
