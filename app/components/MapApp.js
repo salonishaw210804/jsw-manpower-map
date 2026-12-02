@@ -27,18 +27,21 @@ export default function MapApp({ askEnabled }) {
       <div className={'banner' + (error ? ' bad' : '')} id="banner">{error || 'Loading data…'}</div>
       <div className="controls">
         <div className="ctl"><span className="ctl-label">Region</span><div className="chips" id="zones"></div></div>
+        <div className="ctl"><span className="ctl-label">State</span><select id="state" aria-label="State"></select></div>
+        <div className="ctl" id="assoc-ctl"><span className="ctl-label">Associate</span><select id="assoc" aria-label="Associate"></select></div>
         <div className="ctl"><span className="ctl-label">Financial year</span><select id="fy" aria-label="Financial year"></select></div>
         <div className="ctl"><span className="ctl-label">Colour map by</span><select id="metric" aria-label="Colour map by"></select></div>
       </div>
       <div className="grid">
         <div className="card map-card" id="mapcard">
           <div className="crumbs" id="crumbs"></div>
-          <svg id="map" role="img" aria-label="India map coloured by selected metric"></svg>
+          <svg id="map" role="img" aria-label="India map coloured by selected measure"></svg>
           <div className="legend" id="legend"></div>
           <div className="tip" id="tip"></div>
         </div>
         <div className="card panel" id="panel"></div>
       </div>
+      <div className="notes" id="notes"></div>
     </>
   );
 }

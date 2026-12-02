@@ -10,7 +10,7 @@ export default function Home() {
           <div className="logo">JSW</div>
           <div>
             <h1>India manpower potential map</h1>
-            <div className="sub">Construction steel market potential, JSW One volume and upcoming projects by state (AOP)</div>
+            <div className="sub">Market potential, JSW One sales, customers and upcoming project demand by state</div>
           </div>
         </div>
       </div>

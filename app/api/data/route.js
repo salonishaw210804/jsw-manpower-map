@@ -1,8 +1,9 @@
 import { loadRemote, loadLocal, remoteMode } from '@/lib/dataSource';
-import { parseAop } from '@/lib/parseAop';
+import { parseBook } from '@/lib/parseBook';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
+export const maxDuration = 60; // the full workbook takes a few seconds to read
 
 // Vercel's CDN keeps the answer for this many seconds, so OneDrive is read at most
 // once per window. New uploads show up on the site within this time.
@@ -13,7 +14,7 @@ export async function GET() {
   if (remoteMode()) {
     try {
       const f = await loadRemote();
-      const parsed = parseAop(f.buf);
+      const parsed = parseBook(f.buf);
       return ok(parsed, f);
     } catch (e) {
       console.error('OneDrive load failed:', e.message);
@@ -22,8 +23,8 @@ export async function GET() {
   }
   try {
     const f = await loadLocal();
-    const parsed = parseAop(f.buf);
-    if (!remoteMode()) warning = 'OneDrive is not connected yet, so this is the copy saved in GitHub (data/aop_data.csv).';
+    const parsed = parseBook(f.buf);
+    if (!remoteMode()) warning = 'OneDrive is not connected yet, so this is the copy saved in GitHub.';
     return ok(parsed, f, warning, warning && remoteMode() ? 60 : CACHE_SECONDS);
   } catch (e) {
     console.error('data load failed:', e.message);
