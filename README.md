@@ -15,9 +15,15 @@ The site takes the data from the first of these that works:
 
 ## Switch on "Upload datasheet" (one time, ~2 minutes)
 1. Vercel → your project → **Storage** → **Create** → **Blob** → name it (e.g. `datasheets`) → choose **Private** → **Create**.
-2. **Connect** it to this project (all environments). Vercel adds `BLOB_READ_WRITE_TOKEN` automatically.
-3. **Deployments → … → Redeploy.**
-Upload checks the file first; if it is not the template, it is rejected and the current data stays.
+2. **Connect** it to this project for **Production, Preview and Development**. Vercel adds `BLOB_READ_WRITE_TOKEN` automatically.
+3. If you created a **Public** store instead, add the setting `BLOB_ACCESS` = `public` (Settings → Environment Variables). Leave it unset for a Private store.
+4. **Deployments → … → Redeploy** (env settings only reach new deployments).
+5. Check: open `https://<your-site>/api/upload` while signed in. `{"enabled":true,...}` with no `error` means upload is on. Otherwise the `error` text says what is wrong.
+
+How it works: the server reads `BLOB_READ_WRITE_TOKEN` at request time (never at build, never in the browser).
+An uploaded file is checked first; if it is not the template it is deleted, rejected, and the current data stays live.
+After a good upload every visitor gets the new file (`/api/data` reads the latest upload from Blob, and falls back to `data/aop_data.xlsx` if nothing has been uploaded yet).
+If an upload fails, the message in the upload box is the real reason; more detail is in Vercel → Logs for `/api/upload`.
 
 ## What is where
 - `middleware.js`, `lib/auth.js`, `app/login`, `app/api/login`, `app/api/logout` – password gate
@@ -33,6 +39,7 @@ Upload checks the file first; if it is not the template, it is rejected and the 
 | `SITE_PASSWORD` | website password (default `centralteam`) |
 | `SESSION_SECRET` | any long random text – makes the sign-in cookie harder to guess |
 | `ANTHROPIC_API_KEY` | switches on "Ask Claude" |
+| `BLOB_ACCESS` | `public` only if your Blob store is Public (default: private) |
 | `ONEDRIVE_FILE_URL` | OneDrive "Anyone with the link" file link, if you want OneDrive instead of upload |
 
 Keep the GitHub repo **private**: the datasheet has customer names and GSTs.
