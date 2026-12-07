@@ -21,7 +21,7 @@ export async function POST(request) {
     catch (e) { await del(pathname).catch(() => {}); return Response.json({ error: `File not accepted: ${e.message}.` }, { status: 422 }); }
     const uploadedAt = new Date().toISOString();
     await put(POINTER, JSON.stringify({ pathname, name, uploadedAt }), { access: BLOB_ACCESS, contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true });
-    const tmt = p.sales.facts.reduce((a, x) => a + x[10], 0);
+    const tmt = p.sales.facts.reduce((a, x) => a + x[x.length - 1], 0);
     return Response.json({ ok: true, uploadedAt, summary: { salesRows: p.sales.facts.length, tmt: Math.round(tmt), customers: p.customers.length, projects: p.projects.length, states: p.units.length, warnings: p.warnings } });
   } catch (e) {
     console.error('commit failed', e.message);
