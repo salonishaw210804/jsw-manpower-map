@@ -277,3 +277,15 @@ tr.subrow td.main{font-weight:600;padding-left:22px}
 #map .state-line{stroke-width:1.6}
 #map .cluster-line{stroke-width:2.2}
 #map path.sel{stroke-width:2.4}
+
+/* cluster borders / see-through cluster colours */
+#map .cluster-fill{fill-opacity:.28;stroke:none;pointer-events:none}
+#map.bd-cluster path.dist{stroke-opacity:.12}
+.seg{display:inline-flex;align-items:center;gap:0;margin-left:6px}
+.seg .ctl-label{margin-right:6px}
+.seg-btn{font:inherit;font-size:12px;padding:3px 10px;border:1px solid var(--border-subtle);background:var(--surface-page);color:var(--text-body);cursor:pointer}
+.seg-btn:first-of-type{border-radius:6px 0 0 6px}
+.seg-btn:last-of-type{border-radius:0 6px 6px 0}
+.seg-btn+.seg-btn{border-left:none}
+.seg-btn.active{background:var(--surface-action);color:#fff;border-color:var(--surface-action)}
+.key.clfill{width:12px;height:12px;border-radius:2px;background:linear-gradient(135deg,rgba(37,99,235,.45) 50%,rgba(234,88,12,.45) 50%)}
