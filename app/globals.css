@@ -292,13 +292,6 @@ tr.subrow td.main{font-weight:600;padding-left:22px}
 .key.clfill{width:12px;height:12px;border-radius:2px;background:linear-gradient(135deg,rgba(37,99,235,.45) 50%,rgba(234,88,12,.45) 50%)}
 #map .cluster-label{font-size:11px;font-weight:600;fill:var(--text-heading);paint-order:stroke;stroke:var(--surface-page);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 #map .cluster-line{stroke-width:2.4}
-/* emoji pins: white badge, coloured ring (type / project status), big emoji */
-#map .pin circle{fill:#fff;fill-opacity:.96;stroke-width:2.2}
-#map .pin.proj circle{stroke:#ea580c}#map .pin.proj.be circle{stroke:#0d9488}#map .pin.proj.acq circle{stroke:#2563eb}
-#map .pin.deliv circle{stroke:#7c3aed}#map .pin.seller circle{stroke:#16a34a}#map .pin.plant circle{stroke:#dc2626}
-#map .pin .emo{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;stroke:none;fill:#000;pointer-events:none}
-#map .pin.hover circle{stroke:#111827;stroke-width:2.6}
-.key-emo{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:17px;line-height:1}
 .pstat-key{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-body-light)}
-.pstat-key .pdot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:4px;background:#fff;border:2.5px solid}
-.pdot.acq{border-color:#2563eb}.pdot.be{border-color:#0d9488}.pdot.gap{border-color:#ea580c}
+.pstat-key .pdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:4px}
+.pdot.acq{background:#2563eb}.pdot.be{background:#0d9488}.pdot.gap{background:#ea580c}
