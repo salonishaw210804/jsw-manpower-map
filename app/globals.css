@@ -289,3 +289,5 @@ tr.subrow td.main{font-weight:600;padding-left:22px}
 .seg-btn+.seg-btn{border-left:none}
 .seg-btn.active{background:var(--surface-action);color:#fff;border-color:var(--surface-action)}
 .key.clfill{width:12px;height:12px;border-radius:2px;background:linear-gradient(135deg,rgba(37,99,235,.45) 50%,rgba(234,88,12,.45) 50%)}
+#map .cluster-label{font-size:11px;font-weight:600;fill:var(--text-heading);paint-order:stroke;stroke:var(--surface-page);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+#map .cluster-line{stroke-width:2.4}
