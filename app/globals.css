@@ -305,3 +305,8 @@ tr.subrow td.main{font-weight:600;padding-left:22px}
 .lost-r:hover{border-color:#dc2626}
 .lost-r b{font-size:13px;color:var(--text-heading)}
 .lost-r i{font-style:normal;font-size:10px}
+/* JSW depots: pink squares (plants stay red) · project status ticks */
+.key.depot{background:#ec4899;outline:1.5px solid #111827;outline-offset:-1.5px}
+#map .pin.depot{fill:#ec4899;stroke:#111827;stroke-width:1.5}
+.pstat-key{gap:10px}
+.pstat-key .layer.small{font-size:12px;gap:4px}
