@@ -1,4 +1,4 @@
-import { COOKIE, sitePassword, tokenFor, sameText } from '@/lib/auth';
+import { COOKIE, ONCE, sitePassword, tokenFor, sameText } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 
@@ -10,6 +10,8 @@ export async function POST(req) {
     return Response.json({ error: 'Wrong password. Try again.' }, { status: 401 });
   }
   const res = Response.json({ ok: true });
-  res.headers.append('Set-Cookie', `${COOKIE}=${await tokenFor(pw)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 30}`);
+  // session cookie (no Max-Age: gone when the browser closes) + one-time pass to open the page once
+  res.headers.append('Set-Cookie', `${COOKIE}=${await tokenFor(pw)}; Path=/; HttpOnly; Secure; SameSite=Lax`);
+  res.headers.append('Set-Cookie', `${ONCE}=1; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=120`);
   return res;
 }
